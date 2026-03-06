@@ -121,12 +121,31 @@ function App() {
             <Route path="analytics" element={<Analytics />} />
           </Route>
           
-          {/* Catch all */}
-          <Route path="*" element={<Navigate to="/" replace />} />
+          {/* Catch all - redirect to login if not authenticated */}
+          <Route path="*" element={<CatchAllRoute />} />
         </Routes>
       </Router>
     </AuthProvider>
   );
 }
+
+// Catch all route component
+const CatchAllRoute = () => {
+  const { isAuthenticated, loading, user } = useAuth();
+  
+  if (loading) {
+    return <LoadingSpinner />;
+  }
+  
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+  
+  if (!user?.onboardingComplete) {
+    return <Navigate to="/onboarding" replace />;
+  }
+  
+  return <Navigate to="/dashboard" replace />;
+};
 
 export default App;

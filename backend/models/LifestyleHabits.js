@@ -13,10 +13,16 @@ const lifestyleHabitsSchema = new mongoose.Schema({
     max: 24,
     default: 7
   },
+  sleepHours: {
+    type: Number,
+    min: 0,
+    max: 24,
+    default: 7
+  },
   exerciseFrequency: {
     type: String,
-    enum: ['never', 'rarely', '1-2 times/week', '3-4 times/week', 'daily'],
-    default: 'rarely'
+    enum: ['never', 'rarely', '1-2 times/week', '3-4 times/week', 'daily', 'sedentary', 'light', 'moderate', 'active', 'athlete'],
+    default: 'moderate'
   },
   waterIntake: {
     type: Number,
@@ -40,10 +46,24 @@ const lifestyleHabitsSchema = new mongoose.Schema({
     enum: ['never', 'former', 'occasional', 'regular'],
     default: 'never'
   },
+  smokingStatus: {
+    type: String,
+    enum: ['never', 'former', 'occasional', 'regular'],
+    default: 'never'
+  },
   alcoholConsumption: {
     type: String,
-    enum: ['never', 'occasional', 'moderate', 'heavy'],
-    default: 'never'
+    enum: ['never', 'none', 'occasional', 'moderate', 'heavy'],
+    default: 'none'
+  },
+  occupation: {
+    type: String,
+    default: ''
+  },
+  workStyle: {
+    type: String,
+    enum: ['sedentary', 'light', 'moderate', 'active'],
+    default: 'sedentary'
   },
   updatedAt: {
     type: Date,

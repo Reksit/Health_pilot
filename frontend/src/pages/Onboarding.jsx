@@ -96,7 +96,7 @@ const Onboarding = () => {
     setLoading(true);
     try {
       // Save health profile
-      await profileAPI.updateHealthProfile({
+      await profileAPI.upsertHealthProfile({
         dateOfBirth: formData.dateOfBirth,
         gender: formData.gender,
         height: parseFloat(formData.height),
@@ -105,7 +105,7 @@ const Onboarding = () => {
       });
 
       // Save lifestyle
-      await profileAPI.updateLifestyle({
+      await profileAPI.upsertLifestyleHabits({
         smokingStatus: formData.smokingStatus,
         alcoholConsumption: formData.alcoholConsumption,
         exerciseFrequency: formData.exerciseFrequency,
@@ -116,7 +116,7 @@ const Onboarding = () => {
       });
 
       // Save food habits
-      await profileAPI.updateFoodHabits({
+      await profileAPI.upsertFoodHabits({
         dietType: formData.dietType,
         mealsPerDay: formData.mealsPerDay,
         waterIntake: formData.waterIntake,
@@ -127,7 +127,7 @@ const Onboarding = () => {
       });
 
       // Save family history
-      await profileAPI.updateFamilyHistory({
+      await profileAPI.upsertFamilyHistory({
         diabetes: formData.diabetesHistory,
         heartDisease: formData.heartDiseaseHistory,
         cancer: formData.cancerHistory,

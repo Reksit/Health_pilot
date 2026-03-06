@@ -8,33 +8,32 @@ const familyHistorySchema = new mongoose.Schema({
     unique: true
   },
   diabetes: {
-    exists: { type: Boolean, default: false },
-    relation: [String]
+    type: Boolean,
+    default: false
   },
   heartDisease: {
-    exists: { type: Boolean, default: false },
-    relation: [String]
+    type: Boolean,
+    default: false
   },
   hypertension: {
-    exists: { type: Boolean, default: false },
-    relation: [String]
+    type: Boolean,
+    default: false
   },
   cancer: {
-    exists: { type: Boolean, default: false },
-    relation: [String],
-    type: String
+    type: Boolean,
+    default: false
   },
   thyroid: {
-    exists: { type: Boolean, default: false },
-    relation: [String]
+    type: Boolean,
+    default: false
   },
   obesity: {
-    exists: { type: Boolean, default: false },
-    relation: [String]
+    type: Boolean,
+    default: false
   },
   mentalHealth: {
-    exists: { type: Boolean, default: false },
-    relation: [String]
+    type: Boolean,
+    default: false
   },
   otherConditions: [{
     name: String,
