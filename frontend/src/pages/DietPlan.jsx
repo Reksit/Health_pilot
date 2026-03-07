@@ -17,7 +17,7 @@ const DietPlan = () => {
   const fetchDietPlan = async () => {
     try {
       const response = await dietAPI.getCurrentPlan();
-      setDietPlan(response.data.plan);
+      setDietPlan(response.data.dietPlan);
     } catch (error) {
       console.error('Error fetching diet plan:', error);
     } finally {
@@ -29,7 +29,7 @@ const DietPlan = () => {
     setGenerating(true);
     try {
       const response = await dietAPI.generatePlan();
-      setDietPlan(response.data.plan);
+      setDietPlan(response.data.dietPlan);
       toast.success('New diet plan generated!');
     } catch (error) {
       toast.error(error.response?.data?.message || 'Failed to generate diet plan');

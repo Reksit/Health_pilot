@@ -1,20 +1,12 @@
 import { useState } from 'react';
-import { Outlet, NavLink, useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { Outlet, NavLink } from 'react-router-dom';
 import { 
   FiHome, FiUser, FiActivity, FiHeart, FiClipboard, 
-  FiPieChart, FiMenu, FiX, FiLogOut, FiAlertCircle
+  FiPieChart, FiMenu, FiX, FiAlertCircle
 } from 'react-icons/fi';
 
 const Layout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-    logout();
-    navigate('/login');
-  };
 
   const navItems = [
     { path: '/dashboard', icon: FiHome, label: 'Dashboard' },
@@ -79,26 +71,17 @@ const Layout = () => {
           ))}
         </nav>
 
-        {/* User section */}
+        {/* App info section */}
         <div className="absolute bottom-0 left-0 right-0 p-4 border-t bg-gray-50">
-          <div className="flex items-center space-x-3 mb-3">
+          <div className="flex items-center space-x-3">
             <div className="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center">
-              <span className="text-primary-700 font-semibold">
-                {user?.name?.charAt(0).toUpperCase()}
-              </span>
+              <FiHeart className="text-primary-700" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-gray-900 truncate">{user?.name}</p>
-              <p className="text-xs text-gray-500 truncate">{user?.email}</p>
+              <p className="text-sm font-medium text-gray-900">AI Health Monitor</p>
+              <p className="text-xs text-gray-500">Preventive Health App</p>
             </div>
           </div>
-          <button
-            onClick={handleLogout}
-            className="w-full flex items-center justify-center space-x-2 px-4 py-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
-          >
-            <FiLogOut size={18} />
-            <span>Logout</span>
-          </button>
         </div>
       </aside>
 
@@ -118,7 +101,7 @@ const Layout = () => {
             </div>
             <div className="hidden lg:block">
               <h1 className="text-xl font-semibold text-gray-800">
-                Welcome back, {user?.name?.split(' ')[0]}!
+                AI Health Monitor
               </h1>
             </div>
             <div className="w-8 lg:hidden" /> {/* Spacer for alignment */}

@@ -79,8 +79,8 @@ export const predictionsAPI = {
 
 // Diet API
 export const dietAPI = {
-  generateDietPlan: () => api.post('/diet/generate'),
-  getTodayDietPlan: () => api.get('/diet/today'),
+  generatePlan: () => api.post('/diet/generate'),
+  getCurrentPlan: () => api.get('/diet/today'),
   getDietPlanHistory: (limit) => api.get('/diet/history', { params: { limit } })
 };
 

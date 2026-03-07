@@ -195,13 +195,13 @@ const MainDashboard = () => {
     try {
       const [predRes, dietRes, logsRes, reportRes] = await Promise.all([
         predictionsAPI.getPredictions(null, 10),
-        dietAPI.getCurrentPlan().catch(() => ({ data: { plan: null } })),
-        logsAPI.getLogs(null, null, 365),
+        dietAPI.getCurrentPlan().catch(() => ({ data: { dietPlan: null } })),
+        logsAPI.getLogs(),
         analyticsAPI.getWeeklyReport().catch(() => ({ data: { report: null } }))
       ]);
 
       setPredictions(predRes.data.predictions || []);
-      setDietPlan(dietRes.data.plan);
+      setDietPlan(dietRes.data.dietPlan);
       setLogs(logsRes.data.logs || []);
       setWeeklyReport(reportRes.data.report);
 
@@ -237,7 +237,7 @@ const MainDashboard = () => {
   const generateDietPlan = async () => {
     try {
       const response = await dietAPI.generatePlan();
-      setDietPlan(response.data.plan);
+      setDietPlan(response.data.dietPlan);
       toast.success('Diet plan generated!');
     } catch (error) {
       toast.error('Failed to generate diet plan');
